@@ -1,96 +1,30 @@
-# SoftStore - E-Commerce Frontend
+# SoftStore
 
-> **Conteúdo Educativo** - Projeto de estudo sobre desenvolvimento web moderno com React, TypeScript, Zustand e Tailwind CSS.
+Protótipo de loja de software com catálogo, busca, temas e carrinho em memória.
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](#)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](#)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](#)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](#)
+## Como explorar
 
-## Sobre o Projeto
+Filtre o catálogo, adicione duas unidades do mesmo item e abra `/cart` para alterar a quantidade ou remover o produto.
 
-**SoftStore** é uma aplicação frontend para uma loja de software, construída com as melhores práticas de desenvolvimento web moderno.
+## Desenvolvimento local
 
-### Objetivo Educativo
+O projeto usa React, TypeScript e Vite. Use Node.js 22.13+ e npm. Na raiz do repositório, execute
 
-- Estudar arquitetura de componentes com React
-- Aprender gerenciamento de estado com Zustand
-- Praticar tipagem estática com TypeScript
-- Implementar design responsivo com Tailwind CSS
-- Criar sistemas de tema (dark/light mode)
-
-## Funcionalidades
-
-- Navbar com busca, carrinho e toggle de tema
-- Sistema de carrinho de compras (Zustand)
-- Tema claro/escuro com persistência
-- Layout responsivo para mobile
-- Páginas placeholder (em desenvolvimento)
-
-## Tecnologias
-
-| Tecnologia | Versão | Uso |
-|------------|--------|-----|
-| React | 18+ | UI Library |
-| TypeScript | 5.x | Tipagem estática |
-| Vite | 5.x | Build tool |
-| Zustand | 4.x | Gerenciamento de estado |
-| Tailwind CSS | 3.x | Framework CSS |
-| React Router | 6.x | Roteamento |
-
-## Estrutura
-
-```
-project/
-├── src/
-│   ├── App.tsx              # App principal com rotas
-│   ├── components/
-│   │   ├── Navbar.tsx       # Barra de navegação
-│   │   └── ThemeProvider.tsx # Provedor de tema
-│   ├── store/
-│   │   └── useStore.ts      # Store Zustand (carrinho + tema)
-│   ├── types/
-│   │   └── index.ts         # Definições de tipo
-│   └── main.tsx             # Entry point
-├── package.json
-├── vite.config.ts
-├── tailwind.config.js
-└── tsconfig.json
+```sh
+cd web
+npm ci --legacy-peer-deps
 ```
 
-## Como Rodar
+Inicie com `npm run dev` e abra o endereço indicado pelo terminal.
 
-```bash
-npm install
-npm run dev
-```
+## Onde alterar
 
-Acesse `http://localhost:5173`
+- [Estrutura da aplicação](web/src/App.tsx)
+- [`src/store/useStore.ts`](web/src/store/useStore.ts)
+- [Dependências e comandos](web/package.json)
 
-## Conceitos Estudados
+O estado é local e reinicia ao recarregar. Os produtos são exemplos. A demonstração termina no carrinho, sem cobrança.
 
-### React
-- Componentes funcionais e hooks
-- Context API para temas
-- Roteamento com React Router
+## Validação e publicação
 
-### Zustand
-- Store simples e leve
-- Actions e selectors
-- Persistência com localStorage
-
-### Tailwind CSS
-- Utility-first CSS
-- Dark mode com classes
-- Design responsivo
-
-## Autor
-
-**Rafael Melinsky** - Desenvolvedor Full Stack
-
-- GitHub: [@melinskyRf](https://github.com/melinskyRf)
-- Site: [devmelinsky.site](https://devmelinsky.site)
-
----
-
-> 📚 **Conteúdo Educativo** - Projeto de aprendizado em desenvolvimento web.
+Use `npm run lint` para verificar o código. Gere a versão de produção com `npm run build`. Publique o conteúdo de `dist/`. Configure o servidor para devolver `index.html` ao abrir uma rota do aplicativo diretamente.
